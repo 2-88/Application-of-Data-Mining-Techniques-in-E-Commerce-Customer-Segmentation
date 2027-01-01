@@ -5,13 +5,10 @@
 Online enterprises strive to achieve a competitive advantage and improve customer satisfaction by employing market segmentation. This strategy enables them to customize their marketing efforts and provide individualized experiences to different customer groups who share common characteristics. With the expansion of e-commerce, handling substantial customer data and dealing with the lack of face-to-face interaction present distinctive obstacles, underscoring the importance of advanced segmentation methods in thriving within the digital environment.
 The objective of this project analyzes the lifetime value of customers of a multinational e-commerce retail store by employing RFM Analysis and K-Means clustering techniques.
 
-## 
-
 ## Project Objective
 The project aimed to analyze the lifetime value of customers of a UK-registered online retail business over a defined transaction period. 
 It also examined the customer data collected by the business to assessed its suitability for supporting business intelligence. 
 It also evaluated the enterprise's data requirements for scaling its operations into a multinational online retail business. This provided the foundation for designing a data mart to support customer and business performance analysis.
-
 
 ## Methodology 
 RFM Analysis and K-Means Clustering were the techniques used to segment the customers. RFM analysis, an association rule mining technique is a customer segmentation approach extensively employed in marketing and analytics to categorize customers based on their transactional patterns. Representing Recency, Frequency, and Monetary value, RFM assesses customers in terms of the time since their last purchase, how frequently they make purchases, and the total monetary value of their transactions. By scrutinizing these three dimensions, businesses can discern specific customer segments, such as high-value and loyal patrons, potentially at-risk customers, or those requiring re-engagement. This method empowers marketers to fine-tune their strategies, enabling the delivery of personalized and targeted campaigns to diverse customer segments. The ultimate goal is to enhance customer satisfaction and optimize the effectiveness of marketing efforts by tailoring approaches to different customer behaviors.
