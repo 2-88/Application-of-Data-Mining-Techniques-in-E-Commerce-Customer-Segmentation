@@ -213,3 +213,6 @@ Customers in cluster 2 had low recency, very high monetary value, and very high 
 
 Customers in cluster 1 had the lowest recency, monetary value, and frequency. This means their purchase of products is declining recently, they are a low-income group or spender and have not purchased a lot of products from the business. This behavior is best suited for a risky customer. The Marketing Department must not spend a lot of resources to attract more such customers and should not have to sell on credit to them or a hire purchase because they are low-income group and do not want to spend much on those types of products.
 
+
+
+
