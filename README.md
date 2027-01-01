@@ -5,13 +5,22 @@
 Online enterprises strive to achieve a competitive advantage and improve customer satisfaction by employing market segmentation. This strategy enables them to customize their marketing efforts and provide individualized experiences to different customer groups who share common characteristics. With the expansion of e-commerce, handling substantial customer data and dealing with the lack of face-to-face interaction present distinctive obstacles, underscoring the importance of advanced segmentation methods in thriving within the digital environment.
 The objective of this project analyzes the lifetime value of customers of a multinational e-commerce retail store by employing RFM Analysis and K-Means clustering techniques.
 
+## 
+
+## Project Objective
+The project aimed to analyze the lifetime value of customers of a UK-registered online retail business over a defined transaction period. 
+It also examined the customer data collected by the business to assessed its suitability for supporting business intelligence. 
+It also evaluated the enterprise's data requirements for scaling its operations into a multinational online retail business. This provided the foundation for designing a data mart to support customer and business performance analysis.
+
+
 ## Methodology 
-RFM analysis, an association rule mining technique is a customer segmentation approach extensively employed in marketing and analytics to categorize customers based on their transactional patterns. Representing Recency, Frequency, and Monetary value, RFM assesses customers in terms of the time since their last purchase, how frequently they make purchases, and the total monetary value of their transactions. By scrutinizing these three dimensions, businesses can discern specific customer segments, such as high-value and loyal patrons, potentially at-risk customers, or those requiring reengagement. This method empowers marketers to fine-tune their strategies, enabling the delivery of personalized and targeted campaigns to diverse customer segments. The ultimate goal is to enhance customer satisfaction and optimize the effectiveness of marketing efforts by tailoring approaches to different customer behaviors.
+RFM Analysis and K-Means Clustering were the techniques used to segment the customers. RFM analysis, an association rule mining technique is a customer segmentation approach extensively employed in marketing and analytics to categorize customers based on their transactional patterns. Representing Recency, Frequency, and Monetary value, RFM assesses customers in terms of the time since their last purchase, how frequently they make purchases, and the total monetary value of their transactions. By scrutinizing these three dimensions, businesses can discern specific customer segments, such as high-value and loyal patrons, potentially at-risk customers, or those requiring re-engagement. This method empowers marketers to fine-tune their strategies, enabling the delivery of personalized and targeted campaigns to diverse customer segments. The ultimate goal is to enhance customer satisfaction and optimize the effectiveness of marketing efforts by tailoring approaches to different customer behaviors.
 
-RFM analysis is frequently combined with K-Means Clustering which is a data mining technique for customer segmentation, leveraging the complementary strengths of both methods. While RFM analysis illuminates customer behavior using recency, frequency, and monetary metrics as a foundation, K-Means Clustering enhances this approach by systematically grouping similar customers. By employing the algorithm to categorize customers into clusters based on their RFM attributes, businesses gain a more sophisticated understanding of patterns and trends within each group. This synergistic integration delivers a nuanced and data-driven segmentation, allowing marketers to refine strategies with greater precision according to the unique characteristics and needs of each customer cluster. The amalgamation of RFM analysis and K-Means Clustering thus optimizes the overall efficacy of customer segmentation, offering a comprehensive and actionable framework for targeted marketing initiatives.
+RFM analysis is frequently combined with K-Means Clustering, which is a data mining technique for customer segmentation, leveraging the complementary strengths of both methods. While RFM analysis illuminates customer behavior using recency, frequency, and monetary metrics as a foundation, K-Means Clustering enhances this approach by systematically grouping similar customers. By employing the algorithm to categorize customers into clusters based on their RFM attributes, businesses gain a more sophisticated understanding of patterns and trends within each group. This synergistic integration delivers a nuanced and data-driven segmentation, allowing marketers to refine strategies with greater precision according to the unique characteristics and needs of each customer cluster. The amalgamation of RFM analysis and K-Means Clustering thus optimizes the overall efficacy of customer segmentation, offering a comprehensive and actionable framework for targeted marketing initiatives.
 
-The data used for the analysis is sourced from the UCI website: https://archive.ics.uci.edu/dataset/502/online+retail+ii
-The dataset was a CRMS data of a UK-based registered non-online retail that captures all its transactions between 01/12/2010 to 09/12/2011. 
+A data mart was designed to support the frequent queries of the Sales Department of the multinational online retail store base on the information in the CRMS data provided.
+
+The online enterprise's customer data was sourced from the UCI website: https://archive.ics.uci.edu/dataset/502/online+retail+ii. It captured all its transactions between 01/12/2010 to 09/12/2011. 
 
 ## Description of the Dataset
 
@@ -218,7 +227,7 @@ Customers in cluster 1 had the lowest recency, monetary value, and frequency. Th
 
 
 ## Analysis of the CRMS data and identification of entities
-The table gives a picture of what data was capture by the retail store's CRM. The information captured were Invoice Number, Stock Code, Description, Quantity, Invoice Date, Price, Customer ID, Country, and Amount. This data is not sufficient to support a broader analysis to cater for the needs of a multinational online retail business as there are other useful dimensions and attributes of sales that were not captured by the CRMS. 
+The table gives a picture of what data was capture by the retail store's CRMS. The information captured in the CRMS were Invoice Number, Stock Code, Description, Quantity, Invoice Date, Price, Customer ID, Country, and Amount. This data is not sufficient to support a broader analysis of a multinational online retail business as there are other useful dimensions and attributes of sales that were not captured in the CRMS. 
 
 |Entity Name | Entity Attribute | Entity Domain|
 |---------| ----------| ---------|
