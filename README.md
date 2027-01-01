@@ -214,5 +214,70 @@ Customers in cluster 2 had low recency, very high monetary value, and very high 
 Customers in cluster 1 had the lowest recency, monetary value, and frequency. This means their purchase of products is declining recently, they are a low-income group or spender and have not purchased a lot of products from the business. This behavior is best suited for a risky customer. The Marketing Department must not spend a lot of resources to attract more such customers and should not have to sell on credit to them or a hire purchase because they are low-income group and do not want to spend much on those types of products.
 
 
+# Data Mart Design – Multinational E-commerce Retail Store
+
+## Overview of the mart design
+
+This project designs a data mart to support the new business requirement of the online retail store to become a multinational online retail business, selling to customers in different countries. The data mart design begun with analysing the existing data captured in the  Customer Relationship Management System (CRMS) of the enterprise and then modifying the previous database and adding the new data requirements.
+
+
+The original CRMS dataset contains nine fields:
+
+- Invoice Number
+- Stock Code
+- Description
+- Quantity
+- Invoice Date
+- Price
+- Customer ID
+- Country
+- Amount
+
+The project identifies additional information needed for analysis and introduces **Currency** and **Promotion** as dimensions/attributes in the proposed data mart.
+
+## Data mart design
+
+The proposed model contains a central **Sales** fact table and the following dimensions:
+
+| Table | Main attributes described in the project |
+|---|---|
+| **Sales (fact table)** | Invoice Number, Price, Quantity, and foreign keys linking to the dimensions |
+| **Product** | Stock Code, Description |
+| **Date** | Date ID, Date, Day, Month, Quarter, Year |
+| **Customer** | Customer ID, Customer Name, Customer Address, Customer Email, Customer Phone Number |
+| **Country** | Country Code, Country Name |
+| **Currency** | Currency ID, Currency Name, Currency Exchange Rate, Currency Conversion |
+| **Promotion** | Promotion ID, Promotion Name, Start Date, End Date, Discount Percentage, Promotion Type, Target Audience, Promotion Channel, Product Categories |
+
+The Sales table is the fact table because it stores the sales information to be analyzed and links to the dimension tables through their keys. In the logical ERD, the dimension keys are represented as foreign keys in Sales, while Invoice Number is shown as the Sales primary key.
+
+## Entity relationship diagrams
+
+### Figure 6 – Conceptual ERD
+
+![Figure 6 – Conceptual ERD](images/figure-6-conceptual-erd.png)
+
+### Figure 7 – Logical ERD
+
+![Figure 7 – Logical ERD](images/figure-7-logical-erd.png)
+
+### Figure 8 – Sales fact table
+
+![Figure 8 – Sales fact table](images/figure-8-sales-fact-table.png)
+
+## Business questions supported by the data mart
+
+The proposed data mart is intended to support analysis across the following areas:
+
+1. **Sales analysis:** total sales by product category and period, highest-revenue products, sales by product and country, average order value, and sales trends.
+2. **Customer insights:** top-spending customers, new versus returning customer behavior, customer retention by country, and customer purchase activity.
+3. **Date analysis:** sales trends over time, sales by day or month, and product seasonality.
+4. **Product performance:** highest- and lowest-selling products, inventory turnover, and slow-moving or overstocked products.
+5. **Country-based insights:** top-selling products by country, the impact of exchange-rate changes, and sales growth by country.
+6. **Promotion analysis:** promotion ROI, redemption rates, effective promotion channels, and the impact of promotion duration.
+7. **Cross-functional analysis:** promotion performance by product category, customer location and promotion response, and seasonal buying behavior.
+8. **Financial reporting:** revenue and profit by year and quarter, currency effects on financial results, and financial statements for a selected period.
+
+
 
 
