@@ -218,8 +218,7 @@ Customers in cluster 1 had the lowest recency, monetary value, and frequency. Th
 
 
 ## Analysis of the CRMS data and identification of entities
-The CRMS data has nine columns, and they are Invoice Number, Stock Code, Description, Quantity, Invoice Date, Price, Customer ID, Country, and Amount.  This data is not sufficient to support a broader analysis to cater for the needs of a multinational online retail business as there are other useful dimensions and attributes of the existing dimensions of sales that are not captured by the CRMS.
-This data mart is designed to fit the future information requirements of the multinational online retail business as it provides a broader dimension for analyzing the business’ sales. Two new attributes were added, namely currency and promotion. The table below shows the list of all the entities identified in the CRMS data and the new attributes added with their respective entity attributes and domain.
+The table gives a picture of what data was capture by the retail store's CRM. The information captured were Invoice Number, Stock Code, Description, Quantity, Invoice Date, Price, Customer ID, Country, and Amount. This data is not sufficient to support a broader analysis to cater for the needs of a multinational online retail business as there are other useful dimensions and attributes of sales that were not captured by the CRMS. 
 
 |Entity Name | Entity Attribute | Entity Domain|
 |---------| ----------| ---------|
