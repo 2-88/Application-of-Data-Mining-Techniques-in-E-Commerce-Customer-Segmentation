@@ -12,112 +12,200 @@ The dataset was a CRMS data of a UK-based registered non-online retail that capt
 
 ## Abstract
 Online enterprises strive to achieve a competitive advantage and improve customer satisfaction by employing market segmentation. This strategy enables them to customize their marketing efforts and provide individualized experiences to different customer groups who share common characteristics. With the expansion of e-commerce, handling substantial customer data and dealing with the lack of face-to-face interaction present distinctive obstacles, underscoring the importance of advanced segmentation methods in thriving within the digital environment.
-The objective of this project analyzes the lifetime value of customers of a multinational e-commerce retail store by employing RFM Analysis and K-Means clustering techniques. 
+The objective of this project analyzes the lifetime value of customers of a multinational e-commerce retail store by employing RFM Analysis and K-Means clustering techniques.
 
-## Description of the dataset
+## Description of the Dataset
+
 The dataset has nine columns namely Invoice, StockCode, Description, Quantity, InvoiceDate, Price, Customer ID, Country, and Amount. The Customer ID is Nominal with a 5-digit integral number that uniquely identifies each customer. The Date is Numeric and shows the day, month, year, and time when each transaction was recorded. The Description shows the name of the product.
 
 ## Data Pre-processing
-### Content of the dataset
-The dataset had 541910 rows and nine columns as visualized in the table below. 
-![](https://github.com/2-88/Application-of-Data-Mining-in-Customer-Segmentation-/blob/main/Screenshot%20(12).png)
- 
 
-### Visualization of the dataset
-Twenty most sold products of the business are shown in the chart below. White Hanging Heart-Light holder was the most sold product and Alarm Clock Bakelike Green was the least sold product.
- ![](https://github.com/2-88/Application-of-Data-Mining-in-Customer-Segmentation-/blob/main/Screenshot%20(13).png)
+The dataset is visualized in table 1 below showing the nine columns and some rows. The dataset has a total of 47128 rows as shown in the output of the sql query.
 
-### Missing values
-To prepare the dataset for customer segmentation, an initial step involved data cleaning. During this initial cleaning process, the dataset was examined for missing values, and it revealed that there were 136,534 missing values in the dataset, as displayed in the output below.
+![Original project visual](images/image_23.png)
 
-![](https://github.com/2-88/Application-of-Data-Mining-in-Customer-Segmentation-/blob/main/Screenshot%20(14).png)
+*Table 1*
 
- 
-### Checking data types
-The data types were also checked as shown below
+![Original project visual](images/image_17.png)
 
-![](https://github.com/2-88/Application-of-Data-Mining-in-Customer-Segmentation-/blob/main/Screenshot%20(15).png) 
+### Missing Values
 
-### Data Transformation
- All invoices without a customer ID were dropped. Invoices with zero prices as well as ones with invoice numbers containing the letter "C", showing a cancelled transaction were also dropped. Data was then aggregated by most recent date and grouped by customer using customer ID.
+Before the dataset could be used for customer segmentation, the dataset has to be clean. As the first cleaning process, missing values were checked for and the result indicated there were 17331 missing values in the data set as shown in the output below.
 
-![]( https://github.com/2-88/Application-of-Data-Mining-in-Customer-Segmentation-/blob/main/Screenshot%202023-11-05%20at%2015-04-05%20Google%20Colaboratory(1).png) 
+![Original project visual](images/image_07.png)
 
-The ouput of the above query is shown below.
+### Checking Data Type
 
-![](https://github.com/2-88/Application-of-Data-Mining-in-E-Commerce-Customer-Segmentation-/blob/main/Picture3.png).
+In addition, the data types were checked to ensure it matches with the data types intended to be used for this work.  Date was found to be an object and was therefore transformed to a date format as shown in the output below.
 
+The chart in Figure 1 below shows the list of twenty most sold products of the business. White Hanging Heart-Light holder is the most sold product and Alarm Clock Bakelike Green is the least sold product.
 
-## RFM Analysis
+![Original project visual](images/image_29.png)
+
+*Figure 1*
+
+## Geographical Segmentation of the Customers
+
+![Original project visual](images/image_01.png)
+
+![Original project visual](images/image_21.png)
+
+## Behavioral Segmentation of the Customers
+
+### RFM Analysis
+
 RFM analysis requires the creation of three measures or scores namely recency, frequency, and monetary value, which together show the value of a customer. The customers are then segmented based on their scores for recency, frequency, and monetary value.
+
 Recency measures how recent the transaction was, and the most recent date was stored as the value of Recency. Frequency measures how many times a customer has transacted, and Monetary value measures the value of the item the customer acquires.
 
-### Creation of RFM variables- Recency, Frequency and Monetary value and Aggregating data by customer
-The SQL query below was used to create the variables Recency, Frequency and Monetary Value
- 
-![](https://github.com/2-88/Application-of-Data-Mining-in-Customer-Segmentation-/blob/main/Screenshot%202023-11-05%20at%2015-11-07%20Google%20Colaboratory.png) 
+The SQL query below was used to create the variables Recency, Frequency and Monetary Value. All invoice numbers that contain the letter “C” showing cancelled transactions were dropped and the invoices with zero price were also dropped. The SQL query shown below:
 
-The Recent_date column of the data was renamed as Recency, Number_of_purchases as Frequency and Amount as Monetary value.
+Table 2
 
+![Original project visual](images/image_08.png)
 
-### Changing Recency from object datatype to date-time format and creating a date variable that records recency, a snapshot date and the estimation of the days passed
-The Recency values were changed to date format. There is also a requirement to transform them into numeric values that express the time gap between the transaction's initiation date and the date designated for analysis. To accomplish this, we introduce a reference date known as the "snapshot date," which aligns with the date meant for the analysis. By subtracting the initiation date from the snapshot date, we can calculate the number of days that have passed within the dataset's analysis period. The snapshot date is provided below for your reference.  
+![Original project visual](images/image_04.png)
 
-![](https://github.com/2-88/Application-of-Data-Mining-in-E-Commerce-Customer-Segmentation-/blob/main/Picture1.png)
+#### Creating a Date Variable to Record Recency, a Snapshot Date, and the Estimation of Days Passed
 
+A date variable was created to record the recency and a snapshot date which is a day after the most recent date was computed. The values for the Recency are in a date format and has to be transformed to a digit that represents the time difference between the starting date of the transaction and the date the analysis is meant to cover. For this reason, a snapshot date is created, which is the date the analysis is meant to cover, and the start date is subtracted from it to obtain the days passed. This gives the exact time span in the dataset the analysis is meant to cover.  The snapshot date is shown below.
 
-### Aggregating data by each customer
-Data is aggregated by each customer after obtaining the time passed as shown in the table below.
+![Original project visual](images/image_24.png)
 
-![](https://github.com/2-88/Application-of-Data-Mining-in-E-Commerce-Customer-Segmentation-/blob/main/Picture2.png).
+#### Aggregating Data by Each Customer
 
- 
+Data is aggregated by each customer after obtaining the time passed per each customer. This is shown in table 3 below.
 
+*Table 3*
 
-## K-MEANS Clustering
-The algorithm operates by assigning data points to clusters, grouping together data points that are near one another. To initiate the process, the algorithm necessitates the determination of the required number of clusters. It begins by selecting data points equal to the specified number of clusters as centroids and subsequently adds nearby data points to these centroids, forming clusters.
-Following this, the centroids are recalculated, and this iterative process continues until the data points can no longer be repositioned. Throughout this process, the algorithm considers both the distances between data points and the distances between clusters. This consideration ensures that there is no overlap or ambiguity in the assignment of data points to clusters. One advantage of the K-Means algorithm is that it is a data mining technique that explores the patterns in a data without necessarily knowing its labels. The RFM values were then used to perform the K-Means clustering to have the customers partitioned into different segments.
-K-Means clustering works if the dataset is normally distributed and has a mean 0 and variance 1. The algorithm also requires all missing values to be dropped. 
+![Original project visual](images/image_18.png)
 
-### Checking the Mean and Standard Deviation of the dataset
-The dataset was standardized using the standardscaler function scaler = StandardScaler (). After the standardization it is asserted that it has a mean of 0 and a variance of 1 and the result is shown below.
+#### Definition of RFM Levels Using NTILE
 
-![](https://github.com/2-88/Application-of-Data-Mining-in-E-Commerce-Customer-Segmentation-/blob/main/Picture%208.png).
- 
-### Checking the distribution of the dataset
-#### Distribution of the dataset before normalization
-From the Distribution Analysis below, the Recency and Monetary Value have longer tail on the right side and the Frequency has longer tail on the left, which showed they were not normally distributed. The distribution of Monetary Value showed the distribution was skewed to the left which means customers with lower Monetary Value were the majority. The distribution of the Recency showed most of the customers were new and the distribution of Frequency showed most of the customers do not make purchases frequently.
-  
- 	
-#### Normalization of the dataset
-Because K-Means clustering works with only normally distributed data and the non-linear data will require normalization, the SciPy.stats.boxcox() function is used to transform the non-linear distribution to achieve a normal distribution. The normal distribution follows the Pareto Principle which assumes that 80% of the output comes from the 20% of all causes. That is, the best comes from the top 20%. The transformation after the boxcox makes the data now look bell-shaped and normally distributed as shown below.
+The SQL command below, NTILE was used to partition the rows into 4 groups. Each member is assigned a level that is numbered starting from 1. The first NTILE grouping divided the data into 4 and was ordered by Recency and the group members were named as rfm_recency. The second NTILE grouping divided the data into 4 and was ordered by Frequency and the group members were named as rfm_frequency. The third NTILE grouping divided the data into 4 and was ordered by Monetary Value and the group members were named as rfm_monetary. The result of the NTILE is shown in table 4 below.
 
-![](https://github.com/2-88/Application-of-Data-Mining-in-E-Commerce-Customer-Segmentation-/blob/main/Picture10.png).
+![Original project visual](images/image_12.png)
 
- 
+*Table 4*
 
-### Determining the number of clusters for K-Means
-The Elbow method was used to determine the optimal number of clusters for the K-Means. The optimal number of clusters is arrived at where the graph forms an elbow. The number of clusters obtained using this method was 3 as shown below. Hence, K=3.
+![Original project visual](images/image_30.png)
 
-![](https://github.com/2-88/Application-of-Data-Mining-in-E-Commerce-Customer-Segmentation-/blob/main/Picture5.png).
- 
+#### Assigning Segments to Customers Based on Their RFM Levels
 
-### List of customers and their segments based on their recency, frequency, and monetary value
-The table below is the outcome of the customer segmentation showing Customer IDs and the segments/ clusters they belong to. 
+The range of values for RFM Levels that determines which segment a customer belongs is provided by business’ industry experts.
 
-![](https://github.com/2-88/Application-of-Data-Mining-in-E-Commerce-Customer-Segmentation-/blob/main/Picture7.png). 
+Customers whose rfm_recency is greater than or equal to 4, their rfm_frequency is greater than or equal to 4 and their rfm_monetary Value is greater than or equal to 4 are assigned the segment of Best Customers.
 
+Customers whose rfm_recency is greater than or equal to 3, their rfm_frequency is greater than or equal to 3 and their rfm_monetary Value is greater than or equal to 3 are assigned the segment of Loyal Customers.
 
-### The outcome of the K-Means Clustering and the Analysis of the Clusters
-Cluster 1 had the highest number of customers followed by Cluster 0 and Cluster 2 as shown below.
-In summary, Cluster 0 had 293 Customer 1Ds, Cluster 1 had 358 Customer IDs and Cluster 2 had 279 Customer ID as visualized in figure 7 below.  The mean values of the recency, frequency, and monetary value for each of the clusters are also shown below.
+Customers whose rfm_recency is greater than or equal to 3, their rfm_frequency is greater than or equal to 1 and their rfm_monetary Value is greater than or equal to 2 are assigned the segment of Potential Loyalist Customers.
 
+Customers whose rfm_recency is greater than or equal to 3, their rfm_frequency is greater than or equal to 1 and their rfm_monetary Value is greater than or equal to 1 are assigned the segment of Promising Customers.
 
-## Customer Lifetime Value
- 
-![](https://github.com/2-88/Application-of-Data-Mining-in-E-Commerce-Customer-Segmentation-/blob/main/Picture4.png)
+Customers whose rfm_recency is greater than or equal to 2, their rfm_frequency is greater than or equal to 2 and their rfm_monetary Value is greater than or equal to 2 are assigned the segment of Customers Needing Attention.
 
-The snake plot above is used to show the value of customers in the three clusters identified with the K-Means across Recency of transactions, Frequency of purchases and the Monetary Value. From the snake plot, customers in Cluster 0 had the highest Recency, the second highest Monetary Value and a very low frequency. Customers in Cluster 1 had the second highest Recency, the highest Monetary Value, and the highest Frequency. Customers in Cluster 2 had the lowest Recency and Monetary Value as well as a very low Frequency.
+Customers whose rfm_recency is greater than or equal to 1, their rfm_frequency is greater than or equal to 2 and their rfm_monetary Value is greater than or equal to 2 are assigned the segment of At-Risk Customers.
+
+Customers whose rfm_recency is greater than or equal to 1, their rfm_frequency is greater than or equal to 1 and their rfm_monetary Value is greater than or equal to 2 are assigned the segment of Hibernating Customers.
+
+The result of the segmentation is shown in Figure 5 and Figure 2 below.
+
+*Table 5*
+
+![Original project visual](images/image_02.png)
+
+#### Segment Totals
+
+![Original project visual](images/image_25.png)
+
+![Original project visual](images/image_19.png)
+
+*Figure 2*
+
+### Implementation of K-Means Clustering
+
+The RFM analysis provides useful insight on the segments of customers a business has and helps management and marketing department to come up with business solutions targeted at a customer segment.
+
+However, designing packages for all segments of customers where there are many of them can result in a large cost to the business. The solution to this problem is to have a reasonable number of segments that is cost effective to work with and the same time profit maximizing.
+
+The K-Means clustering algorithm can resolve this problem. The algorithm works by assigning data points to clusters and putting data points that are closer to each other in a cluster. The algorithm requires the specification of the number of clusters that are needed, and it selects data points equal the number of clusters as its centroids and continues to add closer data points to it to form a cluster. The centroids are recomputed, and process is reiterated until the data points cannot be moved again. The algorithm takes into consideration the distance between the data points and the inter-cluster distances in assigning data points to clusters to ensure there is no overlapping between the clusters.
+
+The K-Means algorithm requires the specification of the number of clusters the datapoints should be
+
+clustered into. A way to determine the right number of clusters to use for this algorithm is using the
+
+Elbow Method. The Elbow Method identifies the number of clusters(K) by fitting the model with a range
+
+of values for K. The points that inflect on the curve show that number of K is a good fit for the model.
+
+The points are annotated with a dashed line chart. The scoring parameter metric is set to Distortion by
+
+default. Distortion calculates the sum of squared distances from each point to the center it is assigned.
+
+The Distortion score reveals suitable the value of K.
+
+K-Means clustering work if the dataset is normally distributed and has a mean 0 and variance 1. The algorithm also requires all missing values to be dropped.
+
+#### Checking the Mean and Standard Deviation of the Dataset
+
+The data was standardized using the standardscaler function scaler = StandardScaler (). After the standardization it is asserted that it has a mean of 0 and a variance of 1 and the result is shown in Figure 3 below.
+
+![Original project visual](images/image_09.png)
+
+#### Checking the Distribution of the Dataset
+
+##### Distribution of the Dataset Before Normalization
+
+From the Distribution Analysis in Figure 4 below, the Recency and Monetary Value have longer tail on the right side and the Frequency has longer tail on the left, which shows they are all not normally distributed.
+
+A view at the distribution of the Recency shows the distribution is skewed to the left which means customers with higher Recency are fewer compared to those with lower Recency as shown in Figure 2. The Distribution of Monetary Value shows the distribution is skewed to the left which means customers with lower Monetary Value are fewer compared to those with higher Monetary Value as shown in Figure 3. The Distribution of Frequency shows the distribution is skewed to the left which means that customers with lower Frequency are many compared to those with higher Frequency as shown in Figure 2
+
+*Figure 3*
+
+#### Normalization of the Dataset
+
+Because K-Means clustering works with only normally distributed data and the non-linear data will require normalization, the SciPy.stats.boxcox() function is used to transform the non-linear distribution to achieve a normal distribution. The normal distribution follows the Pareto Principle which assumes that 80% of the output comes from the 20% of all causes. That is, the best comes from the top 20%. The transformation after the boxcox makes the data now look bell-shaped and normally distributed as shown in Figure 5 below.
+
+![Original project visual](images/image_31.png)
+
+*Figure 4*
+
+#### Determining the Number of Clusters for K-Means
+
+To determine the number of clusters to use, the Elbow method was used. The number of clusters obtained using this method was 3 as shown in Figure 5 below with K=3.
+
+![Original project visual](images/image_05.png)
+
+#### Outcome of the K-Means Clustering and Analysis of the Clusters
+
+Cluster 1 had the highest number of customers followed by Cluster 0 and Cluster 2 as shown in figure 6 below. In summary, Cluster 0 had 293 Customer 1Ds, Cluster 1 had 358 Customer IDs and Cluster 2 had 279 Customer ID as show in table 7 below.
+
+*Table 6*
+
+![Original project visual](images/image_27.png)
+
+*Table 7*
+
+![Original project visual](images/image_20.png)
+
+#### List of Customers and Their Segments Based on Recency, Frequency, and Monetary Value
+
+Table 7 below is the outcome of the customer segmentation showing Customer IDs and their segments/ clusters and the table can be queried for which segment an individual customer belongs to.
+
+*Table 8*
+
+![Original project visual](images/image_14.png)
+
+#### The Value and Behavior of a Customer
+
+The snake plot is used to show the value of customers in the three clusters identified with the K-Means across Recency of transactions, Frequency of purchases and the Monetary Value. From the snake plot in figure 5 below, customers in Cluster 0 had the highest Recency, the second highest Monetary Value and a very low frequency.
+
+Customers in Cluster 1 had the second highest Recency, the highest Monetary Value, and the highest Frequency. Customers in Cluster 2 had the lowest Recency and Monetary Value as well as a very low Frequency.
+
+![Original project visual](images/image_32.png)
+
+*Figure 5*
+
 
 ### Proposed marketing strategy based on K-Means Clustering/ Segmentation
 The behavioral pattern of customers in cluster/ segment 0 shows they are new customers. They had purchased a lot of products recently and they are moderately high spenders and the number of times they have transacted with the business was low. For this segment the Marketing Department must come up with customer retention strategies like promotions in the form of a membership card with discounts, after-sales delivery and sending the adverts for new products or ones they have not bought yet. Market basket analysis could be used to identify the products such segment of customers buys together.
