@@ -1,5 +1,5 @@
 # Multinational-E-commerce- Retail-Customer-Segmentation-with-Association-Rule-Mining-(RFM Analysis)-and-Data-Mining-(K-Means Clustering)-using-SQL-and-Python
-In this project RFM Analysis with SQL and K-Means Clustering with Python was used to segment the customers of an e-commerce retail store. Marketing strategies were developed to increase the customers lifetime value based on the purchasing beviour of their segments. 
+ 
 
 ## Abstract
 Online enterprises strive to achieve a competitive advantage and improve customer satisfaction by employing market segmentation. This strategy enables them to customize their marketing efforts and provide individualized experiences to different customer groups who share common characteristics. With the expansion of e-commerce, handling substantial customer data and dealing with the lack of face-to-face interaction present distinctive obstacles, underscoring the importance of advanced segmentation methods in thriving within the digital environment.
