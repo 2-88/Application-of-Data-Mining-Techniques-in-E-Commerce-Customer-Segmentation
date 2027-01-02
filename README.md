@@ -1,4 +1,4 @@
-# Multinational E-commerce Retail Customer Segmentation using Data Mining Techniques 
+# Customer Segmentation of an E-Commerce retail business using Data Mining Techniques 
  
 
 ## Abstract
