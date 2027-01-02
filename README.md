@@ -1,4 +1,4 @@
-# Multinational E-commerce Retail Customer Segmentation with RFM Analysis and Data Mining (K-Means Clustering) using SQL and Python
+# Multinational E-commerce Retail Customer Segmentation using Data Mining Techniques 
  
 
 ## Abstract
