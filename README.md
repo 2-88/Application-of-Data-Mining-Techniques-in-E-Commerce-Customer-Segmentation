@@ -1,4 +1,4 @@
-# Multinational-E-commerce- Retail-Customer-Segmentation-with-Association-Rule-Mining-(RFM Analysis)-and-Data-Mining-(K-Means Clustering)-using-SQL-and-Python
+# Multinational E-commerce Retail Customer Segmentation with Association Rule Mining (RFM Analysis) and Data Mining (K-Means Clustering) using SQL and Python
  
 
 ## Abstract
